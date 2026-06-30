@@ -46,7 +46,7 @@
     </div>
 
     <div class="border-t border-gray-700 mt-10 pt-6 text-center text-sm text-gray-500">
-      © 2026 Sistema de Gestão de Resíduos. Todos os direitos reservados.
+      © {{ new Date().getFullYear() }} Sistema de Gestão de Resíduos. Todos os direitos reservados.
     </div>
 
   </footer>

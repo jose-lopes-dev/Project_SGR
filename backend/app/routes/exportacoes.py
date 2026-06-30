@@ -39,7 +39,7 @@ def exportar_residuos(
     if tipo_residuo_id:
         query = query.filter(Residuo.tipo_residuo_id == tipo_residuo_id)
 
-    resultados = query.all()
+    resultados = query.order_by(Residuo.data.desc(), Residuo.id.desc()).all()
 
     dados = [
         {
@@ -69,7 +69,7 @@ def exportar_destinos(
     dt_fim = _parse_data(data_fim, default=hoje)
 
     query = db.query(DestinoResiduo).filter(DestinoResiduo.data >= dt_inicio, DestinoResiduo.data <= dt_fim)
-    resultados = query.all()
+    resultados = query.order_by(DestinoResiduo.data.desc(), DestinoResiduo.id.desc()).all()
 
     dados = [
         {

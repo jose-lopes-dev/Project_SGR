@@ -323,13 +323,10 @@ return Math.min(page.value*pageSize.value,sortedRows.value.length)
 // EXPORTAR CSV/PDF
 
 const exportarResiduos = (formato) => {
-
-  const url = `http://localhost:8000/export/residuos?formato=${formato}`
-
+  const { public: { apiBase } } = useRuntimeConfig()
+  const url = `${apiBase}/export/residuos?formato=${formato}`
   window.open(url, "_blank")
-
 }
-
 
 
 </script>

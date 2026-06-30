@@ -69,7 +69,7 @@ const isActive = (to) => route.path === to
     </nav>
 
     <div class="mt-auto pt-6 text-xs text-slate-400">
-      ESG • 2026
+      ESG • {{ new Date().getFullYear() }}
     </div>
   </aside>
 </template>

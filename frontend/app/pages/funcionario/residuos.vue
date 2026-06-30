@@ -52,9 +52,16 @@ const exportarResiduosFiltrados = async (formato="csv") => {
     if (paramsObj[key] === "" || paramsObj[key] === null) delete paramsObj[key]
   })
 
-  const params = new URLSearchParams(paramsObj).toString()
-  const { public: { apiBase } } = useRuntimeConfig()
-  const res = await fetch(`${apiBase}/export/residuos?${params}formato=${formato}`)
+  const params = new URLSearchParams(paramsObj)
+  params.set("formato", formato)
+  const res = await fetch(`${apiBase}/export/residuos?${params.toString()}`)
+
+  if (!res.ok) {
+    const errorText = await res.text()
+    console.error("Erro exportando resíduos:", errorText)
+    throw new Error("Falha ao exportar resíduos")
+  }
+
   const blob = await res.blob()
   const url = window.URL.createObjectURL(blob)
   const link = document.createElement("a")

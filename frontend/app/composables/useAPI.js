@@ -151,26 +151,42 @@ const getDashboardKpis = (params) =>
 const getReceitaMensal = (ano) =>
   request(`/dashboard/receita-mensal?ano=${ano}`)
 
-const getReceitaUltimos3Meses = (ref_ano = 2026, ref_mes = 3) =>
-  request(`/dashboard/receita-ultimos-3-meses?ref_ano=${ref_ano}&ref_mes=${ref_mes}`)
+const getReceitaUltimos3Meses = (ref_ano, ref_mes) => {
+  const query = {}
+  if (ref_ano != null) query.ref_ano = ref_ano
+  if (ref_mes != null) query.ref_mes = ref_mes
+  return request("/dashboard/receita-ultimos-3-meses", { query })
+}
 
 const getFinanceiro = () =>
   request("/dashboard/financeiro")
 
-const getFinanceiroUltimos3Meses = (ref_ano = 2026, ref_mes = 3) =>
-  request(`/dashboard/financeiro-ultimos-3-meses?ref_ano=${ref_ano}&ref_mes=${ref_mes}`)
+const getFinanceiroUltimos3Meses = (ref_ano, ref_mes) => {
+  const query = {}
+  if (ref_ano != null) query.ref_ano = ref_ano
+  if (ref_mes != null) query.ref_mes = ref_mes
+  return request("/dashboard/financeiro-ultimos-3-meses", { query })
+}
 
 const getOperacional = () =>
   request("/dashboard/operacional")
 
-const getOperacionalUltimos3Meses = (ref_ano = 2026, ref_mes = 3) =>
-  request(`/dashboard/operacional-ultimos-3-meses?ref_ano=${ref_ano}&ref_mes=${ref_mes}`)
+const getOperacionalUltimos3Meses = (ref_ano, ref_mes) => {
+  const query = {}
+  if (ref_ano != null) query.ref_ano = ref_ano
+  if (ref_mes != null) query.ref_mes = ref_mes
+  return request("/dashboard/operacional-ultimos-3-meses", { query })
+}
 
 const getAmbiental = () =>
   request("/dashboard/ambiental")
 
-const getAmbientalUltimos3Meses = (ref_ano = 2026, ref_mes = 3) =>
-  request(`/dashboard/ambiental-ultimos-3-meses?ref_ano=${ref_ano}&ref_mes=${ref_mes}`)
+const getAmbientalUltimos3Meses = (ref_ano, ref_mes) => {
+  const query = {}
+  if (ref_ano != null) query.ref_ano = ref_ano
+  if (ref_mes != null) query.ref_mes = ref_mes
+  return request("/dashboard/ambiental-ultimos-3-meses", { query })
+}
 
 const getPrevisaoReceita = () =>
   request("/dashboard/previsao-receita")

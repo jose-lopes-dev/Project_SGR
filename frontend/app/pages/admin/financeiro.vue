@@ -17,8 +17,9 @@ const financeiro = ref([])
 const { getFinanceiroUltimos3Meses, getDashboardKpis, getDashboardResumo } = useApi()
 
 const chartData = ref({ labels: [], datasets: [] })
-const receitaMarco = ref(0)
+const receitaMesAtual = ref(0)
 const receitaTotal = ref(0)
+const currentMonthLabel = ref("")
 const chartContainer = ref(null)
 
 const mesesPt = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"]
@@ -29,21 +30,30 @@ const formatMes = (ym) => {
 }
 
 onMounted(async () => {
-  const kpisMarco = await getDashboardKpis({ data_inicio: "2026-03-01", data_fim: "2026-03-31" })
-  receitaMarco.value = kpisMarco?.receita_total || 0
+  const hoje = new Date()
+  const mes = hoje.getMonth() + 1
+  const ano = hoje.getFullYear()
+  const dataInicio = `${ano}-${String(mes).padStart(2, "0")}-01`
+  const dataFim = `${ano}-${String(mes).padStart(2, "0")}-${String(new Date(ano, mes, 0).getDate()).padStart(2, "0")}`
+  currentMonthLabel.value = `${mesesPt[mes - 1]} ${ano}`
 
-  financeiro.value = kpisMarco?.financeiro || []
+  const kpisMesAtual = await getDashboardKpis({ data_inicio: dataInicio, data_fim: dataFim })
+  receitaMesAtual.value = kpisMesAtual?.receita_total || 0
+  financeiro.value = kpisMesAtual?.financeiro || []
 
   const resumo = await getDashboardResumo()
   receitaTotal.value = resumo?.receita_total || 0
 
-  const dados = await getFinanceiroUltimos3Meses(2026, 3)
+  const dados = await getFinanceiroUltimos3Meses()
   if (dados && dados.length) {
     chartData.value = {
       labels: dados.map(d => formatMes(d.mes)),
       datasets: [{
         label: "Receita (€) - últimos 3 meses",
-        data: dados.map(d => d.receita)
+        data: dados.map(d => d.receita),
+        backgroundColor: "#2563eb",
+        borderColor: "#1d4ed8",
+        borderWidth: 1
       }]
     }
   }
@@ -103,7 +113,7 @@ const exportPDF = async () => {
   </div>
 
   <div class="grid grid-cols-2 gap-4 mb-6">
-    <DashboardCard title="Receita (Mar/2026)" :value="receitaMarco" format="currency" />
+    <DashboardCard :title="`Receita (${currentMonthLabel})`" :value="receitaMesAtual" format="currency" />
     <DashboardCard title="Receita total (até ao momento)" :value="receitaTotal" format="currency" />
   </div>
 

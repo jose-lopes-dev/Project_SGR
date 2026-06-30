@@ -1,3 +1,4 @@
+import csv
 import io
 import pandas as pd
 from fastapi.responses import StreamingResponse
@@ -13,16 +14,23 @@ def gerar_csv(df, filename):
     # escreve BOM manual
     buffer.write('\ufeff')
 
-    df.to_csv(buffer, sep=";", decimal=",")
+    df.to_csv(
+        buffer,
+        index=False,
+        sep=",",
+        quotechar='"',
+        quoting=csv.QUOTE_MINIMAL,
+        lineterminator="\r\n"
+    )
 
     buffer.seek(0)
 
     response = StreamingResponse(
         iter([buffer.getvalue()]),
-        media_type="text/csv"
+        media_type="text/csv; charset=utf-8"
     )
 
-    response.headers["Content-Disposition"] = f"attachment; filename={filename}"
+    response.headers["Content-Disposition"] = f'attachment; filename="{filename}"'
     return response
 
 def gerar_pdf(df: pd.DataFrame, filename: str):
