@@ -23,7 +23,7 @@ const headers = ["ID", "Tipo Resíduo", "Local", "Matéria Prima", "Quantidade",
 const fields = ["id", "tipo_nome", "local_nome", "materia_nome", "quantidade", "data", "utilizador_nome"]
 
 onMounted(async () => {
-  const res = await getOperacionalUltimos3Meses(2026, 3)
+  const res = await getOperacionalUltimos3Meses()
 
   const series = res?.series || []
   if (series.length) {
@@ -31,7 +31,10 @@ onMounted(async () => {
       labels: series.map(d => formatMes(d.mes)),
       datasets: [{
         label: "Quantidade de resíduos registados",
-        data: series.map(d => d.quantidade)
+        data: series.map(d => d.quantidade),
+        backgroundColor: "#2563eb",
+        borderColor: "#1d4ed8",
+        borderWidth: 1
       }]
     }
   }
@@ -53,7 +56,7 @@ onMounted(async () => {
   <BarChart v-if="chartData.labels.length" :chartData="chartData"/>
 
   <div class="mt-8">
-    <h2 class="text-lg font-semibold mb-3">Registos (últimos 3 meses até Mar/2026)</h2>
+    <h2 class="text-lg font-semibold mb-3">Registos (últimos 3 meses até {{ chartData.labels[chartData.labels.length - 1] || 'mês atual' }})</h2>
     <DataTable :headers="headers" :fields="fields" :rows="registos" />
   </div>
 </div>

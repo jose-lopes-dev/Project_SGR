@@ -23,7 +23,7 @@ onMounted(async () => {
   const res = await getDashboardAmbiental()
   dados.value = res || {}  // evita undefined
 
-  const ultimos = await getAmbientalUltimos3Meses(2026, 3)
+  const ultimos = await getAmbientalUltimos3Meses()
   const series = ultimos?.series || []
   if (series.length) {
     chartData.value = {
@@ -32,15 +32,15 @@ onMounted(async () => {
         {
           label: "CO₂ evitado (ton)",
           data: series.map(s => s.co2_evitar_estimado),
-          borderColor: "#0ea5e9",
-          backgroundColor: "rgba(14,165,233,0.15)",
+          borderColor: "#22c55e",
+          backgroundColor: "rgba(34,197,94,0.15)",
           tension: 0.35,
         },
         {
           label: "Resíduos reutilizados (ton)",
           data: series.map(s => s.reutilizado),
-          borderColor: "#22c55e",
-          backgroundColor: "rgba(34,197,94,0.15)",
+          borderColor: "#2563eb",
+          backgroundColor: "rgba(37,99,235,0.08)",
           tension: 0.35,
         }
       ]
@@ -70,7 +70,7 @@ onMounted(async () => {
   </div>
 
   <div>
-    <h2 class="text-lg font-semibold mb-3">Últimos 3 meses (até Mar/2026)</h2>
+    <h2 class="text-lg font-semibold mb-3">Últimos 3 meses (até {{ chartData.labels[chartData.labels.length - 1] || 'mês atual' }})</h2>
     <LineChart v-if="chartData.labels.length" :chartData="chartData" />
   </div>
 </div>

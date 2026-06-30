@@ -38,8 +38,13 @@ def _month_end(d: date) -> date:
     return _add_months(d, 1) - timedelta(days=1)
 
 
-def _ultimos_3_meses(ref_ano: int = 2026, ref_mes: int = 3):
-    ref = _month_start(ref_ano, ref_mes)
+def _ultimos_3_meses(ref_ano: int | None = None, ref_mes: int | None = None):
+    if ref_ano is None or ref_mes is None:
+        hoje = date.today()
+        ref = _month_start(hoje.year, hoje.month)
+    else:
+        ref = _month_start(ref_ano, ref_mes)
+
     meses = [_add_months(ref, -2), _add_months(ref, -1), ref]
     janelas = []
     for m in meses:
@@ -126,8 +131,8 @@ def receita_mensal(
 
 @router.get("/receita-ultimos-3-meses")
 def receita_ultimos_3_meses(
-    ref_ano: int = 2026,
-    ref_mes: int = 3,
+    ref_ano: int | None = None,
+    ref_mes: int | None = None,
     db: Session = Depends(get_db),
     admin: Utilizador = Depends(get_current_admin),
 ):
@@ -210,8 +215,8 @@ def dashboard_financeiro(
 
 @router.get("/financeiro-ultimos-3-meses")
 def dashboard_financeiro_ultimos_3_meses(
-    ref_ano: int = 2026,
-    ref_mes: int = 3,
+    ref_ano: int | None = None,
+    ref_mes: int | None = None,
     db: Session = Depends(get_db),
     admin: Utilizador = Depends(get_current_admin),
 ):
@@ -267,8 +272,8 @@ def dashboard_operacional(
 
 @router.get("/operacional-ultimos-3-meses")
 def dashboard_operacional_ultimos_3_meses(
-    ref_ano: int = 2026,
-    ref_mes: int = 3,
+    ref_ano: int | None = None,
+    ref_mes: int | None = None,
     db: Session = Depends(get_db),
     admin: Utilizador = Depends(get_current_admin),
 ):
@@ -336,8 +341,8 @@ def dashboard_ambiental(
 
 @router.get("/ambiental-ultimos-3-meses")
 def dashboard_ambiental_ultimos_3_meses(
-    ref_ano: int = 2026,
-    ref_mes: int = 3,
+    ref_ano: int | None = None,
+    ref_mes: int | None = None,
     db: Session = Depends(get_db),
     admin: Utilizador = Depends(get_current_admin),
 ):

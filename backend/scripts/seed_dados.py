@@ -14,8 +14,8 @@ from app.models.utilizador import Utilizador
 
 db: Session = SessionLocal()
 
-materias = [1,2,3]
-tipos = [1,2,3,4]
+materias = [1,2,3,4,5]
+tipos = [1,2,3,4,5]
 locais = [1,2,3,4]
 
 # buscar utilizadores automaticamente
@@ -27,11 +27,11 @@ destinos = [
     "aterro"
 ]
 
-data_inicio = date(2025,1,1)
+data_inicio = date(2026,4,1)
 
 for i in range(300):
 
-    data = data_inicio + timedelta(days=random.randint(0,450))
+    data = data_inicio + timedelta(days=random.randint(0,90))
 
     quantidade = random.randint(10,200)
 
